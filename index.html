@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>گزارش جامع اپلیکیشن فراسا | سکوی یکپارچه هوش مصنوعی سازمانی</title>
+<meta name="description" content="گزارش بخش‌به‌بخش و فهرست فیچرهای پلتفرم فراسا — سکوی یکپارچه هوش مصنوعی سازمانی (ISDS)" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blue-50:#eff6ff;
+    --blue-100:#dbeafe;
+    --blue-200:#bfdbfe;
+    --blue-300:#93c5fd;
+    --blue-400:#60a5fa;
+    --blue-500:#3b82f6;
+    --blue-600:#2563eb;
+    --blue-700:#1d4ed8;
+    --blue-800:#1e40af;
+    --blue-900:#1e3a8a;
+    --ink:#1e293b;
+    --muted:#475569;
+    --soft:#64748b;
+    --card-bg:rgba(255,255,255,.55);
+    --card-bg-strong:rgba(255,255,255,.72);
+    --card-border:rgba(255,255,255,.75);
+    --shadow:0 8px 32px rgba(37,99,235,.12);
+    --shadow-hover:0 16px 48px rgba(37,99,235,.20);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Vazirmatn",Tahoma,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(147,197,253,.55), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(191,219,254,.6), transparent 55%),
+      radial-gradient(1000px 700px at 50% 110%, rgba(219,234,254,.7), transparent 60%),
+      linear-gradient(160deg,#f5f9ff 0%,#e8f1fd 45%,#dbeafe 100%);
+    min-height:100vh;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  /* decorative floating orbs */
+  .orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;z-index:0;pointer-events:none;animation:float 14s ease-in-out infinite alternate}
+  .orb-1{width:380px;height:380px;background:rgba(96,165,250,.35);top:-80px;left:-100px}
+  .orb-2{width:300px;height:300px;background:rgba(59,130,246,.28);bottom:10%;right:-80px;animation-delay:-5s}
+  .orb-3{width:260px;height:260px;background:rgba(147,197,253,.4);top:45%;left:8%;animation-delay:-9s}
+  @keyframes float{from{transform:translateY(0) scale(1)}to{transform:translateY(40px) scale(1.08)}}
+
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:48px 20px 80px}
+
+  /* glass card base */
+  .glass{
+    background:var(--card-bg);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    backdrop-filter:blur(18px) saturate(160%);
+    border:1px solid var(--card-border);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+  }
+
+  /* hero */
+  .hero{
+    text-align:center;
+    padding:56px 40px 44px;
+    margin-bottom:36px;
+    background:linear-gradient(160deg,rgba(255,255,255,.65),rgba(255,255,255,.35));
+    animation:rise .7s ease both;
+  }
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(59,130,246,.12);
+    color:var(--blue-700);
+    border:1px solid rgba(59,130,246,.25);
+    padding:6px 18px;border-radius:999px;
+    font-size:.85rem;font-weight:600;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(1.9rem,4.5vw,3rem);
+    font-weight:900;
+    background:linear-gradient(120deg,var(--blue-900) 0%,var(--blue-500) 60%,var(--blue-400) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    margin-bottom:14px;letter-spacing:-.5px;
+  }
+  .hero p.sub{color:var(--muted);font-size:1.05rem;max-width:720px;margin:0 auto}
+  .hero .meta{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px;
+  }
+  .hero .meta span{
+    font-size:.82rem;color:var(--soft);
+    background:rgba(255,255,255,.5);
+    border:1px solid rgba(255,255,255,.8);
+    padding:5px 14px;border-radius:999px;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .hero .meta span b{color:var(--blue-700);font-weight:700}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:40px}
+  .stat{
+    padding:22px 16px;text-align:center;
+    background:var(--card-bg);
+    -webkit-backdrop-filter:blur(16px) saturate(160%);
+    backdrop-filter:blur(16px) saturate(160%);
+    border:1px solid var(--card-border);
+    border-radius:20px;box-shadow:var(--shadow);
+    transition:transform .25s ease,box-shadow .25s ease;
+    animation:rise .7s ease both;
+  }
+  .stat:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+  .stat .num{font-size:2rem;font-weight:900;color:var(--blue-700);direction:rtl}
+  .stat .lbl{font-size:.85rem;color:var(--muted);margin-top:4px;font-weight:500}
+
+  /* section cards */
+  .card{padding:34px 34px 30px;margin-bottom:26px;transition:transform .25s ease,box-shadow .25s ease;animation:rise .7s ease both}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+  .card .head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .card .icon{
+    flex:0 0 auto;width:54px;height:54px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+    background:linear-gradient(140deg,rgba(59,130,246,.16),rgba(147,197,253,.25));
+    border:1px solid rgba(59,130,246,.22);
+  }
+  .card .head h2{font-size:1.35rem;font-weight:800;color:var(--blue-900)}
+  .card .head .route{
+    font-size:.75rem;color:var(--blue-600);
+    background:rgba(59,130,246,.10);
+    border:1px solid rgba(59,130,246,.18);
+    padding:2px 12px;border-radius:999px;direction:ltr;display:inline-block;margin-top:4px;
+  }
+  .card ul{list-style:none}
+  .card li{
+    position:relative;padding:7px 28px 7px 0;color:#334155;font-size:.98rem;
+  }
+  .card li::before{
+    content:"";position:absolute;right:6px;top:17px;width:8px;height:8px;border-radius:50%;
+    background:linear-gradient(140deg,var(--blue-400),var(--blue-600));
+    box-shadow:0 0 0 4px rgba(59,130,246,.14);
+  }
+  .card li b{color:var(--blue-800)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{
+    font-size:.8rem;font-weight:600;color:var(--blue-700);
+    background:rgba(255,255,255,.6);
+    border:1px solid rgba(59,130,246,.25);
+    padding:4px 14px;border-radius:999px;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .chip.solid{background:linear-gradient(135deg,var(--blue-500),var(--blue-600));color:#fff;border-color:transparent}
+
+  /* grid 2-col for smaller cards */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;margin-bottom:26px}
+  .grid2 .card{margin-bottom:0}
+
+  /* architecture */
+  .arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+  .arch .layer{
+    background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:16px;padding:18px 18px;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .arch .layer .n{
+    display:inline-flex;width:30px;height:30px;border-radius:10px;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--blue-500),var(--blue-700));color:#fff;font-weight:800;font-size:.9rem;margin-bottom:10px;
+  }
+  .arch .layer h3{font-size:.98rem;color:var(--blue-900);margin-bottom:6px}
+  .arch .layer p{font-size:.84rem;color:var(--soft);line-height:1.8}
+
+  footer{
+    margin-top:48px;text-align:center;color:var(--soft);font-size:.85rem;
+    animation:rise .7s ease both;
+  }
+  footer .line{width:80px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--blue-400),transparent);margin:0 auto 18px}
+  footer a{color:var(--blue-600);text-decoration:none;font-weight:600}
+
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.19s}.d4{animation-delay:.26s}
+  .d5{animation-delay:.33s}.d6{animation-delay:.40s}
+
+  @media (max-width:640px){
+    .card{padding:26px 22px}
+    .hero{padding:44px 22px 36px}
+  }
+</style>
+</head>
+<body>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="wrap">
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <header class="hero glass">
+    <span class="badge">✦ Powerd By ISDS — هوش مصنوعی شریف</span>
+    <h1>گزارش جامع اپلیکیشن «فراسا»</h1>
+    <p class="sub">سکوی یکپارچه هوش مصنوعی سازمانی — مرور بخش‌به‌بخش و فهرست کامل فیچرهای پلتفرم؛ از ساخت چت‌بات با جریان بصری، تا پایگاه‌های دانش، محیط برنامه‌نویسی و مدیریت سازمانی.</p>
+    <div class="meta">
+      <span>📅 تاریخ گزارش: <b>۱۷ دی ۱۴۰۵</b></span>
+      <span>🌐 <b dir="ltr">studio.v1-frja.isds-sharif.ir</b></span>
+      <span>👤 کاربر: <b dir="ltr">alinazarizadeh</b> (مالک فضای کاری)</span>
+    </div>
+  </header>
+
+  <!-- ═══════════ STATS ═══════════ -->
+  <section class="stats">
+    <div class="stat d1"><div class="num">۵۳</div><div class="lbl">برنامه ساخته‌شده</div></div>
+    <div class="stat d2"><div class="num">۵</div><div class="lbl">نوع برنامه</div></div>
+    <div class="stat d3"><div class="num">۱۱۳</div><div class="lbl">بلوک و ابزار</div></div>
+    <div class="stat d4"><div class="num">۱۶</div><div class="lbl">پایگاه دانش</div></div>
+    <div class="stat d5"><div class="num">۳۳</div><div class="lbl">کاربر فعال‌پذیر</div></div>
+    <div class="stat d6"><div class="num">۱۰۰GB</div><div class="lbl">فضای ذخیره‌سازی</div></div>
+  </section>
+
+  <!-- ═══════════ ۱ خانه ═══════════ -->
+  <section class="card glass">
+    <div class="head">
+      <div class="icon">🏠</div>
+      <div>
+        <h2>خانه (Home)</h2>
+        <span class="route">/home</span>
+      </div>
+    </div>
+    <ul>
+      <li>ورودی دستوری با <b>زبان طبیعی</b>: «کارتان را بنویسید تا به بخش مناسب هدایت شوید» — سیستم، مقصد درخواست را تشخیص می‌دهد (مثلاً: استودیو · چت‌فلو با دانش)</li>
+      <li>میان‌برهای شروع سریع: <b>آموزش مدل در Jupyter</b>، <b>خلاصه یک PDF</b>، <b>ساخت چت‌بات پشتیبانی</b></li>
+      <li>نمایش <b>برنامه‌های منتشرشده</b> کاربر در یک نگاه</li>
+      <li>بخش «ادامه کار»: فعالیت‌های اخیر (برنامه و دانش) با زمان نسبی + «مشاهده همه فعالیت‌ها»</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════ ۲ استودیو ═══════════ -->
+  <section class="card glass">
+    <div class="head">
+      <div class="icon">🧩</div>
+      <div>
+        <h2>استودیو — مدیریت برنامه‌ها</h2>
+        <span class="route">/apps</span>
+      </div>
+    </div>
+    <ul>
+      <li><b>۵۳ برنامه</b> در ۵ نوع: چت‌فلو (۴۷)، دستیار صوتی (۷)، چت (۲)، ورکفلو (۱) و «عامل» (Agent)</li>
+      <li>جستجو، <b>فیلتر بر اساس برچسب</b>، مرتب‌سازی بر اساس آخرین ویرایش و نمای «میز کار» (کانبان)</li>
+      <li>روی هر برنامه: وضعیت (منتشرشده / پیش‌نویس)، تاریخ نسبی، <b>سنجاق کردن</b>، اجرای برنامه منتشرشده و افزودن برچسب</li>
+      <li>ایجاد برنامه با سه روش: <b>ایجاد خالی</b>، <b>از الگو</b> و <b>وارد کردن از DSL</b></li>
+    </ul>
+    <div class="chips">
+      <span class="chip solid">چت — عامل هوشمند با استدلال و ابزار</span>
+      <span class="chip solid">چت‌فلو — گفتگوی چندمرحله‌ای با حافظه و منطق تصمیم</span>
+      <span class="chip solid">ورکفلو — خودکارسازی و پردازش دسته‌ای</span>
+      <span class="chip solid">دستیار صوتی — ورودی/خروجی گفتاری</span>
+      <span class="chip">آیکون و نام</span>
+      <span class="chip">توضیحات</span>
+      <span class="chip">برچسب‌ها</span>
+    </div>
+  </section>
+
+  <!-- ═══════════ ۳ Flow Builder ═══════════ -->
+  <section class="card glass">
+    <div class="head">
+      <div class="icon">🎨</div>
+      <div>
+        <h2>سازنده بصری جریان (Flow Builder) — قلب پلتفرم</h2>
+        <span class="route">/app/{id}/workflow</span>
+      </div>
+    </div>
+    <ul>
+      <li><b>کِنواس drag-and-drop</b> (React Flow): نودهای شروع ← مدل زبان بزرگ ← پاسخ + نود <b>استخراج دانش (RAG)</b></li>
+      <li>تنظیمات نود LLM: انتخاب مدل (فعلاً <b dir="ltr">qwen3.8-27b</b> در حالت CHAT)، پرامپت SYSTEM/USER، افزودن پیام، اتصال <b>زمینه از پایگاه دانش</b>، حافظه داخلی با سایز پنجره، <b>بینایی</b> (ورودی تصویر) و متغیرهای خروجی</li>
+      <li>اقدام روی هر نود: <b>اجرای همین مرحله</b>، تکرار و حذف</li>
+      <li><b>پیش‌نمایش و اشکال‌زدایی زنده</b> با چت‌باکس «با ربات صحبت کنید»</li>
+      <li><b>ذخیره خودکار</b> + نشانگر زمان انتشار آخرین نسخه</li>
+      <li>نوار ابزار: زوم/fit، undo/redo، تاریخچه و <b>متغیرهای محیطی (ENV)</b></li>
+      <li>منوی <b>انتشار</b>: اجرای اپلیکیشن (WebApp)، <b>درج در سایت (Embed)</b>، باز کردن میز کار، به‌روزرسانی، بازیابی نسخه و <b>مستندات API</b></li>
+    </ul>
+    <div class="chips">
+      <span class="chip">تبدیل به دستیار صوتی</span>
+      <span class="chip">شروع‌کننده گفتگو</span>
+      <span class="chip">پیشنهاد سوالات بعدی</span>
+      <span class="chip">تبدیل گفتار به متن 🎤</span>
+      <span class="chip">بارگذاری فایل 📎</span>
+      <span class="chip">ارجاعات و استنادات 📑</span>
+      <span class="chip">مدیریت محتوا (کلمات حساس)</span>
+    </div>
+  </section>
+
+  <!-- ═══════════ ۴ کاتالوگ بلوک‌ها ═══════════ -->
+  <section class="card glass">
+    <div class="head">
+      <div class="icon">🧱</div>
+      <div>
+        <h2>کاتالوگ بلوک‌ها و ابزارها</h2>
+        <span class="route">docs.v1-frja.isds-sharif.ir</span>
+      </div>
+    </div>
+    <ul>
+      <li><b>۱۱۳ بلوک</b> در ۲۳ دسته‌بندی — فراتر از LLM: قابلیت‌های <b>یادگیری ماشین</b> و <b>کلان‌داده</b> هم داخل جریان‌ها قابل‌استفاده است</li>
+    </ul>
+    <div class="chips">
+      <span class="chip solid">مدل زبان بزرگ</span>
+      <span class="chip solid">استخراج دانش</span>
+      <span class="chip solid">پاسخ</span>
+      <span class="chip solid">درک سؤال</span>
+      <span class="chip solid">منطق</span>
+      <span class="chip solid">تبدیل</span>
+      <span class="chip">بینایی 👁</span>
+      <span class="chip">گفتار 🗣</span>
+      <span class="chip">متن ✍</span>
+      <span class="chip">طبقه‌بندی</span>
+      <span class="chip">خوشه‌بندی</span>
+      <span class="chip">رگرسیون</span>
+      <span class="chip">گنجور</span>
+      <span class="chip">Elasticsearch</span>
+      <span class="chip">نمودار</span>
+      <span class="chip">کلان‌داده</span>
+      <span class="chip">JSON</span>
+      <span class="chip">QR Code</span>
+      <span class="chip">عبارت منظم</span>
+      <span class="chip">زمان</span>
+      <span class="chip">ویکی‌پدیا</span>
+      <span class="chip">پردازش داده</span>
+    </div>
+  </section>
+
+  <!-- ═══════════ ۵ دانش ═══════════ -->
+  <section class="card glass">
+    <div class="head">
+      <div class="icon">📚</div>
+      <div>
+        <h2>دانش — پایگاه‌های دانش (RAG)</h2>
+        <span class="route">/datasets</span>
+      </div>
+    </div>
+    <ul>
+      <li><b>۱۶ پایگاه دانش</b> با کارت‌های «تعداد سند + تعداد کلمات + توضیح + برچسب»</li>
+      <li>ایجاد پایگاه با ۴ روش: <b>بارگذاری فایل</b>، <b>داده از طریق Webhook</b>، <b>همگام‌سازی از درایو</b> و <b>اتصال به دانش خارجی</b></li>
+      <li>ویزارد سه‌مرحله‌ای: ① انتخاب منبع (TXT, MD, MDX, PDF, HTML, XLSX, XLS, DOCX, CSV, HTM — حداکثر ۵۰MB + انتخاب از درایو) ← ② <b>پیش‌پردازش و پاکسازی متن (تکه‌تکه‌کردن)</b> ← ③ اجرا و پایان</li>
+      <li>جدول اسناد: نام، <b>حالت تکه‌تکه کردن</b>، کلمات، <b>تعداد بازیابی</b>، تاریخ بارگذاری، وضعیت (ایندکس‌سازی) + اقدامات (تغییر نام / بایگانی / حذف)</li>
+      <li><b>دسترسی API</b>: کلید API، مستندات API و «API دانش خارجی» برای سرو کردن دانش به سرویس‌های دیگر</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════ ۶ درایو ═══════════ -->
+  <section class="card glass">
+    <div class="head">
+      <div class="icon">📁</div>
+      <div>
+        <h2>درایو من — فضای ذخیره‌سازی</h2>
+        <span class="route">/data</span>
+      </div>
+    </div>
+    <ul>
+      <li><b>کواتا ۱۰۰ گیگابایت</b> (در لحظه‌ی بازدید: ۱٫۲۲MB استفاده‌شده) + گزینه «افزایش خودکار فضا»</li>
+      <li>چهار نمای: درایو من / <b>فایل‌های به اشتراک گذاشته‌شده</b> / اخیر / مدیریت فضای ذخیره‌سازی</li>
+      <li>پوشه‌بندی، آپلود، پوشه جدید، جستجو و فیلتر + <b>نمای لیستی / جدولی</b> با تاریخ‌های <b>شمسی</b></li>
+      <li>یکپارچگی کامل: فایل‌های درایو مستقیم درایو می‌شوند به <b>پایگاه دانش</b> (انتخاب از درایو) و <b>محیط کد</b> (پوشه <span dir="ltr">mydrive</span>)</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════ ۷ محیط برنامه‌نویسی ═══════════ -->
+  <section class="card glass">
+    <div class="head">
+      <div class="icon">💻</div>
+      <div>
+        <h2>محیط برنامه‌نویسی</h2>
+        <span class="route">/codes</span>
+      </div>
+    </div>
+    <ul>
+      <li>ساخت <b>محیط کد از ابتدا</b> با تخصیص منابع دلخواه (مثلاً CPU ۱ · RAM ۲GB · دیسک ۵GB)</li>
+      <li>محیط اجراشده = <b>code-server (VS Code در مرورگر)</b> با workspace جدا و درایو کاربر، حالت Restricted Mode و تمام‌صفحه</li>
+      <li>پشتیبانی <b>Jupyter</b> برای آموزش مدل (از میان‌بر صفحه خانه)</li>
+      <li><b>مانیتورینگ سهمیه فضای کاری</b> با به‌روزرسانی هر ۵ دقیقه:</li>
+    </ul>
+    <div class="chips">
+      <span class="chip">GPU: ۰ از ۱ کارت (۰٪)</span>
+      <span class="chip">CPU: ۱ از ۱۲ هسته (۸٪)</span>
+      <span class="chip">RAM: ۲ از ۲۴ گیگابایت (۸٪)</span>
+      <span class="chip">دیسک: ۵ از ۱۰ گیگابایت (۵۰٪)</span>
+    </div>
+  </section>
+
+  <!-- ═══════════ ۸/۹/۱۰ grid ═══════════ -->
+  <div class="grid2">
+    <section class="card glass">
+      <div class="head">
+        <div class="icon">👥</div>
+        <div>
+          <h2>مدیریت کاربران</h2>
+          <span class="route">/users · فقط مدیر</span>
+        </div>
+      </div>
+      <ul>
+        <li>لیست <b>۳۳ کاربر</b> با فیلتر وضعیت (فعال / در انتظار)</li>
+        <li><b>نقش سراسری</b> قابل‌تغییر برای هر کاربر</li>
+        <li>عملیات <b>فعال‌سازی / غیرفعال‌سازی</b> حساب</li>
+      </ul>
+    </section>
+
+    <section class="card glass">
+      <div class="head">
+        <div class="icon">⚙️</div>
+        <div>
+          <h2>تنظیمات</h2>
+          <span class="route">Ctrl + ,</span>
+        </div>
+      </div>
+      <ul>
+        <li><b>اعضای فضای کاری</b>: دعوت، تعیین نقش (مالک / مدیر / ویرایشگر / عادی / <b>مدیر دانش</b>)، جستجو و فیلتر نقش</li>
+        <li><b>توسعه مبتنی بر API</b> (مدیر): مدیریت متمرکز افزونه‌های API</li>
+        <li><b>زبان و نمایش</b>: زبان فارسی + منطقه زمانی تهران (+03:30)</li>
+      </ul>
+    </section>
+
+    <section class="card glass">
+      <div class="head">
+        <div class="icon">📖</div>
+        <div>
+          <h2>راهنمای کاربری</h2>
+          <span class="route">docs.v1-frja…/</span>
+        </div>
+      </div>
+      <ul>
+        <li>مستندات داخلی مبتنی بر <b>Docusaurus</b></li>
+        <li>راهنمای شروع + <b>فهرست سریع ۱۱۳ بلوک</b> و ۲۳ دسته‌بندی</li>
+        <li>دسترسی از منوی کناری و منوی کاربری</li>
+      </ul>
+    </section>
+
+    <section class="card glass">
+      <div class="head">
+        <div class="icon">✨</div>
+        <div>
+          <h2>امکانات سراسری</h2>
+          <span class="route">Global</span>
+        </div>
+      </div>
+      <ul>
+        <li><b>پالت فرمان Ctrl+K</b> («جستجو یا اجرای دستور»)</li>
+        <li>مرکز <b>اعلان‌ها</b></li>
+        <li>تم <b>روشن / تیره</b></li>
+        <li>رابط کاملاً <b>RTL فارسی</b> — ساختار SPA با Next.js</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ═══════════ معماری ═══════════ -->
+  <section class="card glass">
+    <div class="head">
+      <div class="icon">🏛️</div>
+      <div>
+        <h2>جمع‌بندی معماری</h2>
+        <span class="route">4 Layers</span>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:.98rem">فراسا در عمل یک <b style="color:var(--blue-800)">پلتفرم Low-Code ساخت AI</b> است (با الهام از Dify و مدل‌های بومی ISDS) که در چهار لایه سازماندهی شده:</p>
+    <div class="arch">
+      <div class="layer">
+        <span class="n">۱</span>
+        <h3>داده</h3>
+        <p>درایو ۱۰۰GB + پایگاه‌های دانش RAG با آپلود / Webhook / درایو / دانش خارجی</p>
+      </div>
+      <div class="layer">
+        <span class="n">۲</span>
+        <h3>ساخت</h3>
+        <p>Flow Builder بصری با ۱۱۳ نود: LLM + RAG + یادگیری ماشین + کلان‌داده + ابزار متن/تصویر/گفتار</p>
+      </div>
+      <div class="layer">
+        <span class="n">۳</span>
+        <h3>مصرف</h3>
+        <p>پنج خروجی: چت وب، اپ صوتی، ورکفلو خودکار، Embed در سایت و API</p>
+      </div>
+      <div class="layer">
+        <span class="n">۴</span>
+        <h3>مدیریت</h3>
+        <p>کاربر / نقش / فضای کاری + مانیتور مصرف منابع (CPU/RAM/GPU) + مستندات داخلی</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="line"></div>
+    گزارش تهیه‌شده از بازدید مستقیم از <span dir="ltr" style="direction:ltr;display:inline-block">studio.v1-frja.isds-sharif.ir</span> — ۱۷ دی ۱۴۰۵<br />
+    سکوی یکپارچه هوش مصنوعی سازمانی · <b>فراسا</b> · Powerd By ISDS
+  </footer>
+
+</div>
+</body>
+</html>
